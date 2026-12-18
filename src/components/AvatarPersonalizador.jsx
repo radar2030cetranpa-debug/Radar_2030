@@ -3,20 +3,20 @@ import { X } from '@phosphor-icons/react';
 import '../styles/avatarPersonalizador.css';
 
 const AVATAR_PADRAO = {
-    avatarModelo: 'curto-feminino',
+    avatarModelo: 'raspado',
     avatarPele: 'media',
     avatarFundo: 'azul',
     avatarCorCabelo: '#3e2723'
 };
 
 const MODELOS = [
-    { id: 'curto-feminino', nome: 'Curto feminino' },
-    { id: 'pixie', nome: 'Pixie' },
-    { id: 'longo-liso', nome: 'Longo liso' },
-    { id: 'longo-ondulado', nome: 'Longo ondulado' },
-    { id: 'cacheado', nome: 'Cacheado' },
-    { id: 'crespo', nome: 'Crespo' },
-    { id: 'coque', nome: 'Coque' },
+    { id: 'ombro-liso', nome: 'Liso na altura dos ombros' },
+    { id: 'curto-lateral', nome: 'Curto repartido de lado' },
+    { id: 'trancas-laterais', nome: 'Duas tranças laterais' },
+    { id: 'ondulado-franja', nome: 'Longo ondulado com franja' },
+    { id: 'curto-cacheado', nome: 'Curto encaracolado e volumoso' },
+    { id: 'volumoso-assimetrico', nome: 'Volumoso assimétrico' },
+    { id: 'coque-franja', nome: 'Coque alto com franja' },
     { id: 'raspado', nome: 'Raspado' }
 ];
 
@@ -53,83 +53,78 @@ const FUNDOS = [
 
 function normalizarModelo(modelo) {
     if (MODELOS.some((item) => item.id === modelo)) return modelo;
-    if (modelo === 'curto') return 'curto-feminino';
-    if (modelo === 'longo') return 'longo-liso';
-    if (modelo === 'careca') return 'raspado';
+    const modelosAntigos = {
+        curto: 'curto-lateral',
+        longo: 'ombro-liso',
+        'curto-feminino': 'curto-lateral',
+        pixie: 'curto-lateral',
+        'longo-liso': 'ombro-liso',
+        'longo-ondulado': 'ondulado-franja',
+        cacheado: 'curto-cacheado',
+        crespo: 'volumoso-assimetrico',
+        coque: 'coque-franja',
+        careca: 'raspado'
+    };
+    if (modelosAntigos[modelo]) return modelosAntigos[modelo];
     return AVATAR_PADRAO.avatarModelo;
 }
 
 function cabeloAtras(modelo, cor) {
-    if (modelo === 'curto-feminino') {
-        return <path d="M33 55c-3-25 7-41 27-41s30 16 27 41l-2 23c-1 10-8 16-17 16H52c-9 0-16-6-17-16l-2-23Z" fill={cor} />;
+    switch (modelo) {
+        case 'ombro-liso':
+            return <path d="M31 55c-4-25 7-41 29-41s33 16 29 41l3 39c-7 8-15 6-17-4l-3-33H48l-3 33c-2 10-10 12-17 4l3-39Z" fill={cor} />;
+        case 'curto-lateral':
+            return <path d="M33 55c-3-25 7-41 27-41s30 16 27 41l-7 10H41l-8-10Z" fill={cor} />;
+        case 'trancas-laterais':
+            return (
+                <g>
+                    <path d="M34 53c-3-24 7-39 26-39s29 15 26 39l-7 9H41l-7-9Z" fill={cor} />
+                    <path d="M37 53c-8 12-5 17-1 22s4 11-1 16 0 13 3 18m45-56c8 12 5 17 1 22s-4 11 1 16 0 13-3 18" fill="none" stroke={cor} strokeWidth="8" strokeLinecap="round" />
+                    <path d="M34 65l7 6-6 8 6 7-7 8m52-29-7 6 6 8-6 7 7 8" fill="none" stroke="#fff" strokeOpacity=".35" strokeWidth="2.2" strokeLinecap="round" />
+                </g>
+            );
+        case 'ondulado-franja':
+            return <path d="M31 55c-4-25 7-41 29-41s33 16 29 41c-8 8-5 17 1 23-9 8-5 17 0 23l-4 18H73l3-38H44l3 38H29l-4-18c6-7 9-15 1-23 6-8 9-16 5-23Z" fill={cor} />;
+        case 'curto-cacheado':
+            return <path d="M31 57c-10-4-9-17 0-21-5-11 4-21 15-17 2-13 16-17 24-8 9-11 25-6 25 7 13-4 23 7 17 18 12 4 12 18 1 23l-8 14H38l-7-16Z" fill={cor} />;
+        case 'volumoso-assimetrico':
+            return <path d="M30 58c-10-5-8-18 1-21-5-11 5-21 16-17 4-15 20-20 29-8 15-10 31 1 28 16 11 8 7 21-4 25-6 4-5 13-1 19l-8 13H40l-9-14c5-6 6-10-1-13Z" fill={cor} />;
+        case 'coque-franja':
+            return (
+                <g>
+                    <circle cx="60" cy="15" r="15" fill={cor} />
+                    <path d="M34 54c-3-23 7-38 26-38s29 15 26 38l-7 10H41l-7-10Z" fill={cor} />
+                    <path d="M37 44c7-8 13-10 20-8s13 1 25 8l-1 10c-9-1-15-5-20-10-6 6-13 10-24 11Z" fill={cor} />
+                </g>
+            );
+        case 'raspado':
+            return <path d="M37 48c4-14 11-22 23-22s19 8 23 22c-7-4-14-6-23-6s-16 2-23 6Z" fill={cor} />;
+        default:
+            return null;
     }
-
-    if (modelo === 'pixie') {
-        return <path d="M34 54c-3-24 7-38 26-38s29 14 26 38l-7 10H41l-7-10Z" fill={cor} />;
-    }
-
-    if (modelo === 'longo-liso') {
-        return <path d="M31 57c-3-27 8-42 29-42s32 15 29 42l5 61H82l-3-47H41l-3 47H26l5-61Z" fill={cor} />;
-    }
-
-    if (modelo === 'longo-ondulado') {
-        return <path d="M31 57c-3-27 8-42 29-42s32 15 29 42c-8 8-5 16 0 23-9 7-5 16 1 22l-4 16H73l3-36H44l3 36H29l-4-16c6-7 9-15 1-22 6-8 9-16 5-23Z" fill={cor} />;
-    }
-
-    if (modelo === 'cacheado') {
-        return <path d="M31 59c-9-4-9-15-1-19-4-10 4-18 14-16 3-11 16-14 23-6 9-8 21-4 23 7 10 0 16 10 10 19 7 6 5 17-4 20l-4 15H39l-8-20Z" fill={cor} />;
-    }
-
-    if (modelo === 'crespo') {
-        return <path d="M31 58c-10-4-9-17 0-21-5-11 4-21 15-17 2-13 16-17 24-8 9-11 25-6 25 7 13-4 23 7 17 18 12 4 12 18 1 23l-8 11H38l-7-13Z" fill={cor} />;
-    }
-
-    if (modelo === 'coque') {
-        return (
-            <>
-                <circle cx="60" cy="17" r="15" fill={cor} />
-                <path d="M34 54c-3-23 7-37 26-37s29 14 26 37l-7 10H41l-7-10Z" fill={cor} />
-            </>
-        );
-    }
-
-    if (modelo === 'raspado') {
-        return <path d="M37 48c2-15 9-23 23-23s21 8 23 23l-5 8H42l-5-8Z" fill={cor} />;
-    }
-
-    return null;
 }
 
 function cabeloFrente(modelo, cor) {
-    if (modelo === 'curto-feminino') {
-        return <path d="M36 48c2-19 10-29 24-29 15 0 23 10 24 29-8-1-15-6-20-13-7 8-16 12-28 13Z" fill={cor} />;
+    switch (modelo) {
+        case 'ombro-liso':
+            return <path d="M36 47c2-20 10-31 24-31 15 0 23 11 24 31-9-2-15-7-20-15-7 9-15 13-28 15Z" fill={cor} />;
+        case 'curto-lateral':
+            return <path d="M35 47c2-20 11-31 25-31 15 0 23 11 24 30-10-5-16-10-20-17-7 10-16 16-29 18Z" fill={cor} />;
+        case 'trancas-laterais':
+            return <path d="M35 47c2-20 10-31 25-31s23 11 24 31c-8-3-14-8-19-16-8 9-17 14-30 16Z" fill={cor} />;
+        case 'ondulado-franja':
+            return <path d="M34 48c1-21 10-32 26-32 16 0 25 12 24 31-6-7-11-8-16-5-5 3-10 2-14-3-5 8-11 10-20 9Z" fill={cor} />;
+        case 'curto-cacheado':
+            return <path d="M31 49c-2-22 9-37 29-37s31 15 29 37c-5-8-10-10-15-7-5-8-12-8-17-2-7-7-16-4-18 5-3-2-5 0-8 4Z" fill={cor} />;
+        case 'volumoso-assimetrico':
+            return <path d="M30 48c-1-22 10-36 29-36 18 0 29 13 29 35-8-7-14-8-20-3-7 5-15 4-21-1-4 6-9 9-17 10Z" fill={cor} />;
+        case 'coque-franja':
+            return <path d="M35 47c2-20 11-30 25-30 15 0 23 11 24 30-8-2-14-7-19-14-8 9-17 13-30 14Z" fill={cor} />;
+        case 'raspado':
+            return <path d="M39 43c4-11 10-16 21-16s17 5 21 16c-7-4-14-5-21-5s-14 1-21 5Z" fill={cor} />;
+        default:
+            return null;
     }
-
-    if (modelo === 'pixie') {
-        return <path d="M35 49c2-21 11-31 25-31 15 0 23 11 24 29-9-4-15-8-19-14-7 9-17 14-30 16Z" fill={cor} />;
-    }
-
-    if (modelo === 'longo-liso' || modelo === 'coque') {
-        return <path d="M36 48c2-19 10-29 24-29 15 0 23 10 24 29-8-2-15-7-20-14-7 9-16 13-28 14Z" fill={cor} />;
-    }
-
-    if (modelo === 'longo-ondulado') {
-        return <path d="M35 49c1-21 10-32 25-32 16 0 25 12 24 31-6-8-11-8-16-5-5 3-9 2-13-3-5 8-11 10-20 9Z" fill={cor} />;
-    }
-
-    if (modelo === 'cacheado') {
-        return <path d="M33 49c-2-18 8-32 27-32 18 0 29 14 27 32-5-7-9-9-14-6-4-7-11-7-15-1-6-6-15-4-17 4-3-2-5 0-8 3Z" fill={cor} />;
-    }
-
-    if (modelo === 'crespo') {
-        return <path d="M31 49c-2-22 9-37 29-37s31 15 29 37c-5-8-10-10-15-7-5-8-12-8-17-2-7-7-16-4-18 5-3-2-5 0-8 4Z" fill={cor} />;
-    }
-
-    if (modelo === 'raspado') {
-        return <path d="M39 43c4-11 10-16 21-16s17 5 21 16c-7-4-14-5-21-5s-14 1-21 5Z" fill={cor} />;
-    }
-
-    return null;
 }
 
 export function AvatarIlustracao({
@@ -146,6 +141,7 @@ export function AvatarIlustracao({
     const corCabelo = /^#[0-9a-f]{6}$/i.test(avatarCorCabelo || '')
         ? avatarCorCabelo
         : AVATAR_PADRAO.avatarCorCabelo;
+    const usaGravata = ['trancas-laterais', 'curto-cacheado', 'coque-franja'].includes(modelo);
 
     return (
         <svg
@@ -158,15 +154,37 @@ export function AvatarIlustracao({
             style={{ display: 'block', flexShrink: 0, borderRadius: '50%' }}
         >
             <circle cx="60" cy="60" r="60" fill={fundo.cor} />
-            <path d="M10 122c2-25 21-40 50-40s48 15 50 40H10Z" fill="#17468b" />
-            <path d="M49 73h22v18H49z" fill={tom.cor} />
+            <path d="M10 122c2-25 21-40 50-40s48 15 50 40H10Z" fill={usaGravata ? '#f8fafc' : '#17345f'} />
             {cabeloAtras(modelo, corCabelo)}
+            <path d="M49 73h22v18H49z" fill={tom.cor} />
             <ellipse cx="60" cy="53" rx="23" ry="28" fill={tom.cor} />
             {cabeloFrente(modelo, corCabelo)}
-            <path d="M48 54h4m16 0h4" stroke="#38251f" strokeWidth="3" strokeLinecap="round" />
-            <path d="M57 64c2 2 4 2 6 0" stroke="#8f4e45" strokeWidth="2" strokeLinecap="round" />
-            <path d="M49 91l11 9 11-9" fill="#fff" />
-            <path d="M55 94h10l-5 7z" fill="#e5242a" />
+            <ellipse cx="51" cy="55" rx="2.4" ry="3" fill="#273444" />
+            <ellipse cx="69" cy="55" rx="2.4" ry="3" fill="#273444" />
+            <circle cx="51.8" cy="54.2" r="0.8" fill="#fff" />
+            <circle cx="69.8" cy="54.2" r="0.8" fill="#fff" />
+            <path d="M45 49c2-2 5-3 8-2m14 0c3-1 6 0 8 2" fill="none" stroke="#533a31" strokeWidth="1.5" strokeLinecap="round" />
+            <circle cx="44" cy="64" r="4" fill="#ec7775" fillOpacity=".22" />
+            <circle cx="76" cy="64" r="4" fill="#ec7775" fillOpacity=".22" />
+            <path d="M57 64c2 2 4 2 6 0" fill="none" stroke="#934e4b" strokeWidth="1.8" strokeLinecap="round" />
+            {usaGravata ? (
+                <>
+                    <path d="M43 85l17 17 17-17 7 6-10 26H46L36 91l7-6Z" fill="#fff" stroke="#d3dce8" strokeWidth="1.5" />
+                    {modelo === 'curto-cacheado' ? (
+                        <path d="M50 93l6-4 4 3 4-3 6 4-6 7h-8l-6-7Z" fill="#d7263d" />
+                    ) : (
+                        <>
+                            <path d="M54 91l6 4 6-4 5 5-11 22-11-22 5-5Z" fill="#d7263d" />
+                            <path d="M55 91h10l-5 5-5-5Z" fill="#b61f32" />
+                        </>
+                    )}
+                </>
+            ) : (
+                <>
+                    <path d="M45 86l15 16 15-16" fill="none" stroke="#f8fafc" strokeWidth="4" strokeLinejoin="round" />
+                    <path d="M50 84l10 9 10-9" fill="none" stroke="#264e7b" strokeWidth="1.5" />
+                </>
+            )}
         </svg>
     );
 }
@@ -216,7 +234,13 @@ export function AvatarPersonalizador({ avatarAtual, aoSalvar, aoFechar, salvando
                                 aria-pressed={avatar.avatarModelo === modelo.id}
                                 aria-label={`Cabelo: ${modelo.nome}`}
                             >
-                                <AvatarIlustracao {...avatar} avatarModelo={modelo.id} tamanho={58} />
+                                <AvatarIlustracao
+                                    {...avatar}
+                                    avatarModelo={modelo.id}
+                                    avatarFundo="azul"
+                                    tamanho={82}
+                                    className="avatar-model-art"
+                                />
                             </button>
                         ))}
                     </div>

@@ -2,13 +2,13 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsIn, Matches } from 'class-validator';
 
 const MODELOS_AVATAR = [
-  'curto-feminino',
-  'pixie',
-  'longo-liso',
-  'longo-ondulado',
-  'cacheado',
-  'crespo',
-  'coque',
+  'ombro-liso',
+  'curto-lateral',
+  'trancas-laterais',
+  'ondulado-franja',
+  'curto-cacheado',
+  'volumoso-assimetrico',
+  'coque-franja',
   'raspado',
 ];
 const TONS_PELE = ['clara', 'media', 'escura', 'retinta'];

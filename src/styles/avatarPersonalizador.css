@@ -110,6 +110,11 @@
     cursor: pointer;
 }
 
+.avatar-model-art {
+    max-width: 100%;
+    height: auto;
+}
+
 .avatar-model-option.is-selected,
 .avatar-color-option.is-selected {
     border-color: #2563eb;

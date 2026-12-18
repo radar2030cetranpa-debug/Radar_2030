@@ -2,14 +2,15 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsIn, Matches } from 'class-validator';
 
 const MODELOS_AVATAR = [
+  'neutro-curto',
   'ombro-liso',
-  'curto-lateral',
+  'degrade-lateral',
   'trancas-laterais',
   'ondulado-franja',
-  'curto-cacheado',
-  'volumoso-assimetrico',
+  'cacheado-curto',
+  'topete-lateral',
   'coque-franja',
-  'raspado',
+  'raspado-curto',
 ];
 const TONS_PELE = ['clara', 'media', 'escura', 'retinta'];
 const FUNDOS_AVATAR = ['azul', 'coral', 'verde', 'lilas', 'amarelo', 'grafite'];

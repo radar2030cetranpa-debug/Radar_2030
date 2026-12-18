@@ -105,7 +105,7 @@ describe('AuthService', () => {
   describe('atualizarAvatar', () => {
     it('salva as opções escolhidas somente para o usuário autenticado', async () => {
       const avatar = {
-        avatarModelo: 'curto-cacheado',
+        avatarModelo: 'cacheado-curto',
         avatarPele: 'escura',
         avatarFundo: 'lilas',
         avatarCorCabelo: '#d9468f',

@@ -1,12 +1,13 @@
 // src/components/Header.jsx
 import React, { useState, useRef, useEffect } from 'react';
-import { CaretDown, Check, Eye, EyeSlash, Key, List, LockKey, SignOut, Users, X } from '@phosphor-icons/react';
+import { CaretDown, Check, Eye, EyeSlash, Key, List, LockKey, PencilSimple, SignOut, Users, X } from '@phosphor-icons/react';
 import logoImg from '../assets/favicon-radar-30.svg';
 import Swal from 'sweetalert2';
-import { login as apiLogin, logout as apiLogout } from '../services/auth';
+import { login as apiLogin, logout as apiLogout, atualizarAvatar as salvarAvatarApi } from '../services/auth';
 import { ApiError } from '../services/api';
 import { ehComiteOuAdminGeral, ehAdmin, labelRole } from '../services/permissoes';
 import { useLoading } from '../context/LoadingContext';
+import { AvatarIlustracao, AvatarPersonalizador } from './AvatarPersonalizador';
 
 export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUsuarioLogado, loginTriggerRef }) {
     const [modalLoginAberto, setModalLoginAberto] = useState(false);
@@ -15,6 +16,8 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
     const [mostrarSenha, setMostrarSenha] = useState(false);
+    const [avatarEditorAberto, setAvatarEditorAberto] = useState(false);
+    const [salvandoAvatar, setSalvandoAvatar] = useState(false);
     const dropdownRef = useRef(null);
     const menuLateralRef = useRef(null);
     const botaoMenuMovelRef = useRef(null);
@@ -162,10 +165,38 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
         }
     };
 
-    // Iniciais do email para o avatar
-    const iniciaisUsuario = usuarioLogado?.email
-        ? usuarioLogado.email.substring(0, 2).toUpperCase()
-        : '';
+    const abrirEditorAvatar = () => {
+        setDropdownUsuarioAberto(false);
+        setMenuAberto(false);
+        setAvatarEditorAberto(true);
+    };
+
+    const handleSalvarAvatar = async (avatar) => {
+        setSalvandoAvatar(true);
+        try {
+            const usuarioAtualizado = await salvarAvatarApi(avatar);
+            setUsuarioLogado(usuarioAtualizado);
+            setAvatarEditorAberto(false);
+            Swal.fire({
+                icon: 'success',
+                title: 'Avatar atualizado!',
+                timer: 1600,
+                showConfirmButton: false
+            });
+        } catch (err) {
+            const mensagem = err instanceof ApiError
+                ? err.message
+                : 'Não foi possível salvar seu avatar. Tente novamente.';
+            Swal.fire({
+                icon: 'error',
+                title: 'Erro ao salvar avatar',
+                text: mensagem,
+                confirmButtonColor: '#0b4383'
+            });
+        } finally {
+            setSalvandoAvatar(false);
+        }
+    };
 
     return (
         <header className="header-container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.85rem 2rem', background: '#ffffff', borderBottom: '1px solid #e2e8f0', minHeight: '76px' }}>
@@ -218,24 +249,7 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                                 transition: 'all 0.2s ease'
                             }}
                         >
-                            {/* Ícone de Usuário (avatar com iniciais) */}
-                            <span
-                                style={{
-                                    width: '32px',
-                                    height: '32px',
-                                    borderRadius: '50%',
-                                    background: 'linear-gradient(135deg, #0b4383, #ed1c24)',
-                                    color: '#fff',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'center',
-                                    fontWeight: 'bold',
-                                    fontSize: '0.8rem',
-                                    flexShrink: 0
-                                }}
-                            >
-                                {iniciaisUsuario}
-                            </span>
+                            <AvatarIlustracao {...usuarioLogado} tamanho={32} />
                             {/* Ícone de seta */}
                             <CaretDown
                                 size={16}
@@ -276,23 +290,7 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                                     }}
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                                        <span
-                                            style={{
-                                                width: '38px',
-                                                height: '38px',
-                                                borderRadius: '50%',
-                                                background: 'linear-gradient(135deg, #0b4383, #ed1c24)',
-                                                color: '#fff',
-                                                display: 'flex',
-                                                alignItems: 'center',
-                                                justifyContent: 'center',
-                                                fontWeight: 'bold',
-                                                fontSize: '0.9rem',
-                                                flexShrink: 0
-                                            }}
-                                        >
-                                            {iniciaisUsuario}
-                                        </span>
+                                        <AvatarIlustracao {...usuarioLogado} tamanho={38} />
                                         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.3, overflow: 'hidden' }}>
                                             <span
                                                 style={{
@@ -313,6 +311,15 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                                         </div>
                                     </div>
                                 </div>
+
+                                <button
+                                    type="button"
+                                    onClick={abrirEditorAvatar}
+                                    style={estiloItemDropdown(false)}
+                                >
+                                    <PencilSimple size={16} weight="bold" style={{ color: '#0b4383' }} aria-hidden="true" />
+                                    <span>Personalizar avatar</span>
+                                </button>
 
                                 {/* Opção Painel Gestor (se tiver permissão) */}
                                 {podeVerComite && (
@@ -415,7 +422,11 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
 
                         {estaLogado && (
                             <div className="header-mobile-user">
-                                <span className="header-mobile-avatar" aria-hidden="true">{iniciaisUsuario}</span>
+                                <AvatarIlustracao
+                                    {...usuarioLogado}
+                                    className="header-mobile-avatar"
+                                    tamanho={42}
+                                />
                                 <span className="header-mobile-user-details">
                                     <strong>{usuarioLogado.email}</strong>
                                     <small>
@@ -435,6 +446,7 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                                     <button type="button" onClick={() => handleNavigate(CONSULTAR)} aria-current={telaAtual === CONSULTAR ? 'page' : undefined}>Minhas Matrizes</button>
                                     <button type="button" onClick={() => handleNavigate(RASCUNHOS)} aria-current={telaAtual === RASCUNHOS ? 'page' : undefined}>Meus Rascunhos</button>
                                     <button type="button" onClick={() => handleNavigate(SUPORTE)} aria-current={telaAtual === SUPORTE ? 'page' : undefined}>Suporte técnico</button>
+                                    <button type="button" onClick={abrirEditorAvatar}>Personalizar avatar</button>
                                     <button type="button" className="header-mobile-logout" onClick={handleLogoutClick}>
                                         <SignOut size={18} weight="bold" aria-hidden="true" />
                                         <span>Sair</span>
@@ -527,6 +539,14 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                         </form>
                     </div>
                 </div>
+            )}
+            {avatarEditorAberto && (
+                <AvatarPersonalizador
+                    avatarAtual={usuarioLogado}
+                    aoSalvar={handleSalvarAvatar}
+                    aoFechar={() => setAvatarEditorAberto(false)}
+                    salvando={salvandoAvatar}
+                />
             )}
         </header>
     );

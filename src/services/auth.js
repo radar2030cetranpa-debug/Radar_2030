@@ -40,6 +40,12 @@ export async function revalidarSessao() {
   }
 }
 
+export async function atualizarAvatar(avatar) {
+  const usuario = await api.put('/auth/profile/avatar', avatar);
+  salvarUsuarioCache(usuario);
+  return usuario;
+}
+
 export async function trocarSenha(senhaAtual, novaSenha) {
   return api.put('/auth/trocar-senha', { senhaAtual, novaSenha });
 }

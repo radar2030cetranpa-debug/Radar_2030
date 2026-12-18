@@ -108,6 +108,7 @@ describe('AuthService', () => {
         avatarModelo: 'cacheado',
         avatarPele: 'escura',
         avatarFundo: 'lilas',
+        avatarCorCabelo: '#d9468f',
       };
       prisma.usuario.findUnique.mockResolvedValue({ id: 'user-1' });
       prisma.usuario.update.mockResolvedValue({

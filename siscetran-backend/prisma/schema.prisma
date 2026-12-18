@@ -18,6 +18,7 @@ model Usuario {
   avatarModelo      String?
   avatarPele        String?
   avatarFundo       String?
+  avatarCorCabelo   String?
   ultimaTrocaSenha  DateTime       @default(now())
   resetToken        String?        @unique
   resetTokenExpiry  DateTime?

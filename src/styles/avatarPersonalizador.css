@@ -91,7 +91,7 @@
 
 .avatar-model-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
 }
 
@@ -99,9 +99,10 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.35rem;
     min-width: 0;
-    padding: 0.55rem 0.2rem;
+    aspect-ratio: 1;
+    justify-content: center;
+    padding: 0.35rem;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
     background: #fff;
@@ -109,15 +110,70 @@
     cursor: pointer;
 }
 
-.avatar-model-option span {
-    font-size: 0.7rem;
-    font-weight: 600;
-}
-
 .avatar-model-option.is-selected,
 .avatar-color-option.is-selected {
     border-color: #2563eb;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.avatar-hair-color-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.avatar-hair-color-option {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+}
+
+.avatar-hair-color-option > span {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(15, 23, 42, 0.16);
+    border-radius: 50%;
+}
+
+.avatar-hair-color-option.is-selected {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.16);
+}
+
+.avatar-custom-hair-color {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+    grid-column: span 2;
+    min-height: 40px;
+    padding: 0 0.55rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.avatar-custom-hair-color span {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.avatar-custom-hair-color input {
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
 }
 
 .avatar-color-grid {
@@ -196,6 +252,10 @@
     }
 
     .avatar-model-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .avatar-hair-color-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 }

@@ -124,6 +124,7 @@ export class AuthService {
         avatarModelo: true,
         avatarPele: true,
         avatarFundo: true,
+        avatarCorCabelo: true,
         ultimaTrocaSenha: true,
         createdAt: true,
         updatedAt: true,
@@ -147,6 +148,7 @@ export class AuthService {
         avatarModelo: dto.avatarModelo,
         avatarPele: dto.avatarPele,
         avatarFundo: dto.avatarFundo,
+        avatarCorCabelo: dto.avatarCorCabelo,
       },
       select: {
         id: true,
@@ -157,6 +159,7 @@ export class AuthService {
         avatarModelo: true,
         avatarPele: true,
         avatarFundo: true,
+        avatarCorCabelo: true,
         ultimaTrocaSenha: true,
         createdAt: true,
         updatedAt: true,

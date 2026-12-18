@@ -1,7 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsIn } from 'class-validator';
+import { IsIn, Matches } from 'class-validator';
 
-const MODELOS_AVATAR = ['curto', 'longo', 'cacheado', 'crespo', 'careca'];
+const MODELOS_AVATAR = [
+  'curto-feminino',
+  'pixie',
+  'longo-liso',
+  'longo-ondulado',
+  'cacheado',
+  'crespo',
+  'coque',
+  'raspado',
+];
 const TONS_PELE = ['clara', 'media', 'escura', 'retinta'];
 const FUNDOS_AVATAR = ['azul', 'coral', 'verde', 'lilas', 'amarelo', 'grafite'];
 
@@ -17,4 +26,8 @@ export class AtualizarAvatarDto {
   @ApiProperty({ enum: FUNDOS_AVATAR })
   @IsIn(FUNDOS_AVATAR)
   avatarFundo: string;
+
+  @ApiProperty({ example: '#3e2723' })
+  @Matches(/^#[0-9A-Fa-f]{6}$/)
+  avatarCorCabelo: string;
 }

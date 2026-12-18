@@ -8,7 +8,9 @@ import { MailService } from '../mail/mail.service';
 
 describe('AuthService', () => {
   let authService: AuthService;
-  let prisma: { usuario: { findUnique: jest.Mock; create: jest.Mock } };
+  let prisma: {
+    usuario: { findUnique: jest.Mock; create: jest.Mock; update: jest.Mock };
+  };
   let jwtService: { sign: jest.Mock };
 
   const usuarioMock = {
@@ -28,6 +30,7 @@ describe('AuthService', () => {
       usuario: {
         findUnique: jest.fn(),
         create: jest.fn(),
+        update: jest.fn(),
       },
     };
     jwtService = {
@@ -96,6 +99,36 @@ describe('AuthService', () => {
       await expect(
         authService.login({ email: 'admin@email.com', senha: 'admin123' }),
       ).rejects.toThrow(UnauthorizedException);
+    });
+  });
+
+  describe('atualizarAvatar', () => {
+    it('salva as opções escolhidas somente para o usuário autenticado', async () => {
+      const avatar = {
+        avatarModelo: 'cacheado',
+        avatarPele: 'escura',
+        avatarFundo: 'lilas',
+      };
+      prisma.usuario.findUnique.mockResolvedValue({ id: 'user-1' });
+      prisma.usuario.update.mockResolvedValue({
+        id: 'user-1',
+        email: 'admin@email.com',
+        role: 'ADMIN_GERAL',
+        setor: null,
+        ativo: true,
+        ...avatar,
+      });
+
+      const resultado = await authService.atualizarAvatar('user-1', avatar);
+
+      expect(prisma.usuario.update).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { id: 'user-1' },
+          data: avatar,
+        }),
+      );
+      expect(resultado).toMatchObject(avatar);
+      expect(resultado).not.toHaveProperty('senha');
     });
   });
 });

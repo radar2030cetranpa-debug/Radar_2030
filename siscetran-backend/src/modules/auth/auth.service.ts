@@ -14,6 +14,7 @@ import { RegisterDto } from './dto/register.dto';
 import { TrocarSenhaDto } from './dto/trocar-senha.dto';
 import { RecuperarSenhaDto } from './dto/recuperar-senha.dto';
 import { RedefinirSenhaDto } from './dto/redefinir-senha.dto';
+import { AtualizarAvatarDto } from './dto/atualizar-avatar.dto';
 
 // Regra do plano de segurança: senha expira a cada 6 meses.
 const SEIS_MESES_MS = 6 * 30 * 24 * 60 * 60 * 1000;
@@ -120,6 +121,42 @@ export class AuthService {
         role: true,
         setor: true,
         ativo: true,
+        avatarModelo: true,
+        avatarPele: true,
+        avatarFundo: true,
+        ultimaTrocaSenha: true,
+        createdAt: true,
+        updatedAt: true,
+      },
+    });
+  }
+
+  async atualizarAvatar(userId: string, dto: AtualizarAvatarDto) {
+    const usuarioExistente = await this.prisma.usuario.findUnique({
+      where: { id: userId },
+      select: { id: true },
+    });
+
+    if (!usuarioExistente) {
+      throw new NotFoundException('Usuário não encontrado');
+    }
+
+    return this.prisma.usuario.update({
+      where: { id: userId },
+      data: {
+        avatarModelo: dto.avatarModelo,
+        avatarPele: dto.avatarPele,
+        avatarFundo: dto.avatarFundo,
+      },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        setor: true,
+        ativo: true,
+        avatarModelo: true,
+        avatarPele: true,
+        avatarFundo: true,
         ultimaTrocaSenha: true,
         createdAt: true,
         updatedAt: true,

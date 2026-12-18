@@ -13,6 +13,7 @@ import { RegisterDto } from './dto/register.dto';
 import { TrocarSenhaDto } from './dto/trocar-senha.dto';
 import { RecuperarSenhaDto } from './dto/recuperar-senha.dto';
 import { RedefinirSenhaDto } from './dto/redefinir-senha.dto';
+import { AtualizarAvatarDto } from './dto/atualizar-avatar.dto';
 import { Public } from '../../common/decorators/public.decorator';
 import { JwtGuard } from '../../common/guards/jwt.guard';
 import { RolesGuard } from '../../common/guards/roles.guard';
@@ -63,6 +64,15 @@ export class AuthController {
   @ApiResponse({ status: 401, description: 'Não autenticado' })
   async getProfile(@Request() req) {
     return this.authService.getProfile(req.user.id);
+  }
+
+  @UseGuards(JwtGuard)
+  @Put('profile/avatar')
+  @ApiBearerAuth()
+  @ApiOperation({ summary: 'Atualizar o avatar do usuário autenticado' })
+  @ApiResponse({ status: 200, description: 'Avatar atualizado' })
+  async atualizarAvatar(@Request() req, @Body() dto: AtualizarAvatarDto) {
+    return this.authService.atualizarAvatar(req.user.id, dto);
   }
 
   @UseGuards(JwtGuard)

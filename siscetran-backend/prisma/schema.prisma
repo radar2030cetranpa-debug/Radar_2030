@@ -15,6 +15,9 @@ model Usuario {
   role              Role           @default(USUARIO)
   setor             String?
   ativo             Boolean        @default(true)
+  avatarModelo      String?
+  avatarPele        String?
+  avatarFundo       String?
   ultimaTrocaSenha  DateTime       @default(now())
   resetToken        String?        @unique
   resetTokenExpiry  DateTime?

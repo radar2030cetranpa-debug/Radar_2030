@@ -1,10 +1,10 @@
 // src/components/RadarLoader.jsx
 import React from 'react';
-import logoImg from '../assets/favicon-radar-2030.png';
+import logoImg from '../assets/logo-radar-30.svg';
 import '../styles/radarLoader.css';
 
 /**
- * Componente do Radar 2030 animado com ondas circulares em takes (1, 2, 3 sinais).
+ * Componente do Radar 30 animado com ondas circulares em takes (1, 2, 3 sinais).
  */
 export function RadarLoader({
     tamanho = 'md',
@@ -89,33 +89,18 @@ export function RadarLoader({
                     fill="#e5242a"
                 />
 
-                {/* Tipografia 2030 institucional (quando habilitada) */}
                 {mostrarTextoLogo && (
-                    <g>
-                        <svg
-                            x="17"
-                            y="113"
-                            width="166"
-                            height="56"
-                            viewBox="20 270 472 185"
-                            preserveAspectRatio="xMidYMid meet"
-                            aria-hidden="true"
-                        >
-                            <image href={logoImg} width="512" height="512" />
-                        </svg>
-                        <text
-                            x="100"
-                            y="174"
-                            textAnchor="middle"
-                            fill="#64748b"
-                            fontSize="10"
-                            fontWeight="800"
-                            letterSpacing="4.5px"
-                            fontFamily="'Inter', system-ui, -apple-system, sans-serif"
-                        >
-                            RADAR
-                        </text>
-                    </g>
+                    <svg
+                        x="8"
+                        y="130"
+                        width="184"
+                        height="46"
+                        viewBox="0 0 1000 250"
+                        preserveAspectRatio="xMidYMid meet"
+                        aria-hidden="true"
+                    >
+                        <image href={logoImg} width="1000" height="250" />
+                    </svg>
                 )}
             </svg>
 
@@ -151,7 +136,7 @@ export function RadarLoader({
  */
 export function RadarLoadingScreen({
     mensagem = 'Processando...',
-    submensagem = 'Aguarde um instante enquanto conectamos ao Radar 2030'
+    submensagem = 'Aguarde um instante enquanto conectamos ao Radar 30'
 }) {
     return (
         <div className="radar-overlay-backdrop" aria-modal="true" role="dialog">

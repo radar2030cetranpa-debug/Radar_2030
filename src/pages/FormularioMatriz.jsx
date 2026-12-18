@@ -272,7 +272,7 @@ export function FormularioMatriz({
         <div className="formulario-container">
             <div className="formulario-header">
                 <div>
-                    <p className="formulario-eyebrow">Radar 2030</p>
+                    <p className="formulario-eyebrow">Radar 30</p>
                     <h1 className="formulario-title">{titulo}</h1>
                     <p className="formulario-subtitle">
                         {isEdit

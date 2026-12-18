@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250" fill="none">
+  <text x="12" y="198" font-family="Arial, Helvetica, sans-serif" font-size="188" font-weight="700" letter-spacing="-7">
+    <tspan fill="#e5242a">Ra</tspan><tspan fill="#17468b">da</tspan><tspan fill="#5792c8">r</tspan>
+  </text>
+  <circle cx="570" cy="142" r="13" fill="#e5242a"/>
+  <text x="620" y="198" fill="#17468b" font-family="Arial, Helvetica, sans-serif" font-size="188" font-weight="700" letter-spacing="-8">30</text>
+</svg>

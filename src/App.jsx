@@ -46,7 +46,7 @@ function ConteudoApp() {
         if (!usuarioEmCache()) return () => { ativo = false; };
 
         const validarAcesso = async () => {
-            mostrarLoading('Validando acesso...', 'Conectando ao Radar 2030');
+            mostrarLoading('Validando acesso...', 'Conectando ao Radar 30');
             let erroValidacao = null;
 
             try {

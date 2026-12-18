@@ -589,7 +589,7 @@ export function DashboardEstrategico({ usuarioLogado }) {
                             PETRANS 2030 • Inteligência Analítica
                         </span>
                         <span style={{ fontSize: '0.82rem', color: '#64748b', fontWeight: 600 }}>
-                            Radar 2030 Cetran/PA
+                            Radar 30 Cetran/PA
                         </span>
                     </div>
                     <h1 style={{ margin: '0.4rem 0 0.2rem 0', fontSize: 'clamp(1.8rem, 2.5vw, 2.4rem)', color: '#0f172a', fontWeight: 800 }}>

@@ -588,7 +588,7 @@ export function PainelAdmin({ usuarioLogado, onEditarMatriz }) {
         <div style={{ padding: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
             <div style={{ marginBottom: '2rem' }}>
                 <h2 style={{ color: '#1e293b', margin: 0 }}>Painel do Administrador</h2>
-                <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '4px 0 0 0' }}>Gerencie usuários e os dados exibidos nos dashboards do Radar 2030.</p>
+                <p style={{ color: '#64748b', fontSize: '0.9rem', margin: '4px 0 0 0' }}>Gerencie usuários e os dados exibidos nos dashboards do Radar 30.</p>
             </div>
 
             <nav aria-label="Seções do painel administrativo" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.5rem', borderBottom: '1px solid #e2e8f0', paddingBottom: '0.75rem' }}>

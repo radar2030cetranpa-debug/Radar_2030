@@ -10,7 +10,7 @@ import {
     Users
 } from '@phosphor-icons/react';
 import { ehAdmin, ehComiteOuAdminGeral } from '../services/permissoes';
-import logoImg from '../assets/logo-recortada.png';
+import logoImg from '../assets/logo-radar-30.svg';
 
 export function PainelAndamento({ usuarioLogado, onNavigate, loginTriggerRef, telas = {} }) {
     const isAdmin = ehAdmin(usuarioLogado);
@@ -21,7 +21,7 @@ export function PainelAndamento({ usuarioLogado, onNavigate, loginTriggerRef, te
             <div style={{ maxWidth: '820px', margin: '3.5rem auto', padding: '2rem 1.5rem', textAlign: 'center' }}>
                 <img
                     src={logoImg}
-                    alt="Logo Radar 2030"
+                    alt="Logo Radar 30"
                     style={{
                         width: 'min(100%, 380px)',
                         height: 'auto',
@@ -77,7 +77,7 @@ export function PainelAndamento({ usuarioLogado, onNavigate, loginTriggerRef, te
         );
     }
 
-    // Lista de serviços / módulos do Radar 2030
+    // Lista de serviços / módulos do Radar 30
     const servicos = [
         {
             titulo: 'Dashboard Estratégico',
@@ -135,7 +135,7 @@ export function PainelAndamento({ usuarioLogado, onNavigate, loginTriggerRef, te
             <div className="painel-header">
                 <div>
                     <p className="painel-eyebrow">Monitoramento Estratégico</p>
-                    <h2 className="painel-title">Painel de Andamento do Radar 2030</h2>
+                    <h2 className="painel-title">Painel de Andamento do Radar 30</h2>
                     <p className="painel-subtitle">
                         Visão consolidada do progresso e execução das ações do PETRANS / CETRAN-PA.
                     </p>
@@ -147,7 +147,7 @@ export function PainelAndamento({ usuarioLogado, onNavigate, loginTriggerRef, te
             <section className="painel-servicos" aria-labelledby="painel-servicos-titulo">
                 <div style={{ marginBottom: '1.25rem' }}>
                     <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 700, color: '#2563eb', textTransform: 'uppercase', letterSpacing: '0.12em' }}>Módulos e Recursos</p>
-                    <h3 id="painel-servicos-titulo" style={{ margin: '0.25rem 0 0 0', fontSize: '1.35rem', color: '#0f172a' }}>Serviços do Radar 2030</h3>
+                    <h3 id="painel-servicos-titulo" style={{ margin: '0.25rem 0 0 0', fontSize: '1.35rem', color: '#0f172a' }}>Serviços do Radar 30</h3>
                     <p style={{ margin: '0.35rem 0 0 0', color: '#64748b', fontSize: '0.9rem' }}>
                         Acesse rapidamente as ferramentas do sistema para planejar, cadastrar e acompanhar suas metas.
                     </p>

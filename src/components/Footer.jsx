@@ -1,7 +1,7 @@
 // src/components/Footer.jsx
 import React from 'react';
 import { Headset } from '@phosphor-icons/react';
-import logoImg from '../assets/logo-recortada.png';
+import logoImg from '../assets/logo-radar-30.svg';
 
 export function Footer({ onNavigate }) {
     return (
@@ -17,7 +17,7 @@ export function Footer({ onNavigate }) {
             <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '0.5rem', alignItems: 'center' }}>
                 <img
                     src={logoImg}
-                    alt="Radar 2030"
+                    alt="Radar 30"
                     style={{
                         display: 'block',
                         width: 'min(180px, 45vw)',
@@ -27,7 +27,7 @@ export function Footer({ onNavigate }) {
                     }}
                 />
                 <p style={{ margin: 0, fontWeight: '500', color: '#1e293b' }}>
-                    Radar 2030 &mdash; Sistema de Monitoramento do Plano Estratégico Cetran/PA 2030
+                    Radar 30 &mdash; Sistema de Monitoramento do Plano Estratégico Cetran/PA 2030
                 </p>
                 <p style={{ margin: 0 }}>
                     Conselho Estadual de Trânsito do Estado do Pará &copy; {new Date().getFullYear()} &mdash; Todos os direitos reservados.

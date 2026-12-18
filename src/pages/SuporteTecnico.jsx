@@ -81,7 +81,7 @@ export function SuporteTecnico({ onVoltar }) {
                     <div style={estiloBadge}>Central de atendimento</div>
                     <h1 style={estiloTitulo}>Suporte técnico</h1>
                     <p style={estiloDescricao}>
-                        Encontre orientações para usar o Radar 2030 ou registre uma dificuldade encontrada durante o acesso e o preenchimento das matrizes.
+                        Encontre orientações para usar o Radar 30 ou registre uma dificuldade encontrada durante o acesso e o preenchimento das matrizes.
                     </p>
                 </div>
 

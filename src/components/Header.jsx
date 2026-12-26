@@ -361,6 +361,21 @@ export function Header({ telas = {}, telaAtual, onNavigate, usuarioLogado, setUs
                                     {telaAtual === TROCAR_SENHA && <Check size={16} weight="bold" style={{ marginLeft: 'auto', color: '#0b4383' }} aria-hidden="true" />}
                                 </button>
 
+                                <div style={{ borderTop: '1px solid #f1f5f9', margin: '0.35rem 0' }} />
+
+                                {/* Opção Sair */}
+                                <button
+                                    type="button"
+                                    onClick={handleLogoutClick}
+                                    style={{
+                                        ...estiloItemDropdown(false),
+                                        color: '#dc2626'
+                                    }}
+                                >
+                                    <SignOut size={16} weight="bold" style={{ color: '#dc2626' }} aria-hidden="true" />
+                                    <span>Sair</span>
+                                </button>
+
                             </div>
                         )}
                     </div>

@@ -60,15 +60,16 @@ export class MailService {
       ${escapeHtml(convite ? 'Criar minha senha' : 'Redefinir minha senha')}
     </a>
   </p>
-  <p>Se o botão não funcionar, abra o sistema e cole este código no campo de token:</p>
-  <p style="background:#f1f5f9;padding:10px;border-radius:6px;word-break:break-all;font-family:monospace;font-size:13px">${escapeHtml(token)}</p>
-  <p style="color:#64748b;font-size:13px">Este código vale por ${validadeHoras} hora(s) e só pode ser usado uma vez.
+  <p style="color:#475569;font-size:14px">
+    <a href="${escapeHtml(link)}" style="color:#2563eb;text-decoration:underline">Clique aqui caso o botão não funcione</a>.
+  </p>
+  <p style="color:#64748b;font-size:13px">Este link vale por ${validadeHoras} hora(s) e só pode ser usado uma vez.
   Se você não esperava este e-mail, ignore-o.</p>
 </div>`;
 
     const texto =
-      `${titulo}\n\n${intro}\n${link}\n\nCódigo: ${token}\n` +
-      `Válido por ${validadeHoras} hora(s). Se você não esperava este e-mail, ignore-o.`;
+      `${titulo}\n\n${intro}\n${link}\n\n` +
+      `Este link vale por ${validadeHoras} hora(s) e só pode ser usado uma vez. Se você não esperava este e-mail, ignore-o.`;
 
     return this.enviar({ para, assunto, html, texto, tokenParaLog: token });
   }
